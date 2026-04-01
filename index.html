@@ -2,11 +2,11 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <title>ErgoPosture Dataset – Office Activity & Posture Analysis</title>
+  <title>ErgoPosture Dataset – Office Activity and Ergonomic Posture Analysis</title>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta
     name="description"
-    content="ErgoPosture: Video dataset for activity detection and posture analysis in office environments using computer vision."
+    content="ErgoPosture: Multi-view RGB video dataset for office activity recognition and OWAS-based ergonomic posture analysis in office environments."
   />
   <style>
     :root {
@@ -298,7 +298,7 @@
 
     @media (min-width: 880px) {
       .two-cols {
-        grid-template-columns: minmax(0, 1.3fr) minmax(0, 1.1fr);
+        grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.1fr);
       }
     }
 
@@ -410,9 +410,9 @@
         <ul>
           <li><a href="#overview">Overview</a></li>
           <li><a href="#dataset">Dataset</a></li>
-          <li><a href="#participants">Participants</a></li>
-          <li><a href="#annotation">Annotation</a></li>
-          <li><a href="#downloads">Downloads</a></li>
+          <li><a href="#annotation">Files & Labels</a></li>
+          <li><a href="#access">Access</a></li>
+          <li><a href="#terms">Terms of Use</a></li>
           <li><a href="#citation">Citation</a></li>
         </ul>
       </nav>
@@ -425,56 +425,57 @@
       <div>
         <div class="badge">
           <span class="badge-dot"></span>
-          <span>Preprint – Computer Vision for Ergonomics</span>
+          <span>Dataset – Computer Vision for Ergonomics</span>
         </div>
         <h1 class="hero-title">
-          ErgoPosture: Video dataset for office activity and posture analysis
+          ErgoPosture: Video dataset for office activity and ergonomic posture analysis
         </h1>
         <p class="hero-subtitle">
-          ErgoPosture is a multi-view RGB video dataset that captures typical
-          office work such as computer use, handwriting and smartphone tasks.
-          Postures are annotated with OWAS scores to enable automatic ergonomic
-          risk assessment in seated and standing office scenarios.
+          ErgoPosture is a multi-view RGB video dataset designed for the analysis
+          of office activities and ergonomic postures in controlled workplace
+          settings. The dataset includes synchronized recordings from three RGB
+          cameras and OWAS-based annotations that support both activity
+          recognition and ergonomic risk assessment.
         </p>
 
         <div class="hero-actions">
-          <a class="btn btn-primary" href="#downloads">
+          <a class="btn btn-primary" href="#access">
             <span class="btn-icon">⬇️</span>
-            <span>Get the dataset</span>
+            <span>Get access to the dataset</span>
           </a>
-          <a class="btn btn-ghost" href="#citation">
+          <!--<a class="btn btn-ghost" href="#citation">
             <span class="btn-icon">📄</span>
             <span>Read the paper</span>
-          </a>
+          </a>-->
         </div>
 
         <div class="hero-meta">
           <div class="meta-card">
-            <div class="meta-label">Participants (planned)</div>
-            <div class="meta-value">Up to 40 volunteers</div>
+            <div class="meta-label">Participants</div>
+            <div class="meta-value">Adult volunteers</div>
             <div class="meta-note">
-              Young adults (18–45) performing realistic office activities.
+              Office-like activities performed in a controlled recording setup.
             </div>
           </div>
           <div class="meta-card">
             <div class="meta-label">Office activities</div>
-            <div class="meta-value">4 task categories, 10 activities</div>
+            <div class="meta-value">7 activity labels</div>
             <div class="meta-note">
-              Paper, desktop PC, laptop and auxiliary device tasks.
+              Representative tasks involving documents, desktop devices, laptops and mobile devices.
             </div>
           </div>
           <div class="meta-card">
-            <div class="meta-label">Postural labels</div>
-            <div class="meta-value">43 OWAS postures</div>
+            <div class="meta-label">Body postures</div>
+            <div class="meta-value">43 posture configurations</div>
             <div class="meta-note">
-              Detailed scoring for back, arms, legs and handled load.
+              Annotated with OWAS components for back, arms, legs, force and overall risk.
             </div>
           </div>
           <div class="meta-card">
             <div class="meta-label">Recording setup</div>
             <div class="meta-value">3 RGB views</div>
             <div class="meta-note">
-              Two 4K webcams + one standard webcam at 0°, +45° and −45°.
+              Synchronized videos captured from frontal, oblique and lateral viewpoints.
             </div>
           </div>
         </div>
@@ -483,20 +484,18 @@
       <aside class="hero-card">
         <h2>Why ErgoPosture?</h2>
         <p>
-          Most public action recognition datasets focus on broad daily actions
-          (walking, running, generic “sitting”), which do not reflect the
-          postural risks of office work.
+          Existing public datasets for human activity recognition usually focus
+          on generic daily actions and rarely provide detailed ergonomic labels
+          for office work scenarios.
         </p>
         <ul>
-          <li>Captures typical office micro-tasks (typing, reading, calls).</li>
-          <li>Designed for ergonomic assessment using OWAS, and compatible
-              with RULA/REBA-style analysis.</li>
-          <li>Multi-view recordings to study 2D and 3D pose-based models.</li>
+          <li>Focuses on realistic office activities performed in seated and standing conditions.</li>
+          <li>Provides OWAS-based labels for posture analysis and ergonomic risk estimation.</li>
+          <li>Uses a multi-view RGB setup to support video-based computer vision research.</li>
         </ul>
         <p>
-          The goal is to bridge the gap between generic activity recognition
-          and practical tools for preventing musculoskeletal disorders in
-          sedentary jobs.
+          The dataset is intended to support benchmark development for office
+          activity recognition, posture assessment and ergonomic monitoring.
         </p>
       </aside>
     </section>
@@ -506,366 +505,212 @@
       <h2>1. Motivation & Background</h2>
       <div class="section-card">
         <p>
-          Ergonomics aims to improve the interaction between workers, tools and
-          the work environment in order to reduce fatigue, prevent injuries and
-          support healthy performance over the workday. In office contexts,
-          long periods of sitting and poor posture while using computers or
-          mobile devices are strongly associated with neck and back complaints
-          and a higher risk of musculoskeletal disorders.
+          Musculoskeletal disorders associated with prolonged sedentary work and non-neutral postures remain an important concern in office environments. Although computer vision has advanced substantially in human activity recognition, many public datasets emphasize broad daily actions and do not provide the detailed ergonomic labels required for office-oriented posture assessment.
         </p>
         <p class="muted">
-          While computer vision is increasingly used to monitor human
-          activities, widely used datasets such as UCF101, HMDB or
-          NTU RGB+D focus on general actions in unconstrained conditions.
-          They rarely include detailed, long-duration office tasks (typing,
-          screen reading, document work), and they typically lack explicit
-          ergonomic labels. This limits their usefulness for posture-centric
-          risk analysis and workplace interventions.
+          Office work involves repeated screen interaction, typing, document handling, and mobile-device use under sustained seated or standing postures. These behaviors require datasets that capture subtle whole-body configurations rather than only coarse action classes. In this context, a dedicated resource with controlled acquisition conditions, synchronized multiview recordings, and explicit ergonomic annotations becomes especially valuable.
         </p>
         <p>
-          ErgoPosture addresses this gap with a dedicated dataset of controlled
-          office activities, recorded in a laboratory setting and annotated with
-          OWAS-based postural scores. This combination is intended to support
-          training and evaluation of models for both activity recognition and
-          automated ergonomic assessment.
+          ErgoPosture addresses this need through a structured multiview dataset of office-relevant postures annotated with OWAS components and risk levels. The dataset is designed to support both office activity recognition and ergonomic risk assessment under realistic but controlled recording conditions.
         </p>
-      </div>
-    </section>
-
-    <!-- RELATED WORK (SHORT) -->
-    <section>
-      <h2>2. Related Work (brief)</h2>
-      <div class="section-card two-cols">
-        <div>
-          <p>
-            The dataset design is informed by prior work on human activity
-            recognition using different data modalities: RGB videos, depth
-            cameras and wearable sensors. Large-scale benchmarks
-            provide broad coverage but limited control over recording
-            conditions, whereas specialized datasets for health and office
-            ergonomics offer more focused views at smaller scale.
-          </p>
-          <p class="muted">
-            Studies using inertial sensors on wearables have shown that
-            recurrent and hybrid CNN–RNN models can effectively classify
-            daily activities, and office-oriented Kinect datasets have
-            demonstrated the value of fine-grained posture information
-            for ergonomic risk estimation. Comprehensive reviews on deep
-            learning for action recognition highlight the importance of
-            both representative datasets and model architectures tailored
-            to the target domain.
-          </p>
-        </div>
-        <div>
-          <span class="pill">Summary of reference datasets</span>
-          <div class="stats-grid">
-            <div class="stat-box">
-              <div class="stat-title">General video</div>
-              <div class="stat-value">UCF101, HMDB</div>
-              <div class="muted">
-                Diverse actions in the wild; limited relevance for posture-specific office tasks.
-              </div>
-            </div>
-            <div class="stat-box">
-              <div class="stat-title">Wearable sensors</div>
-              <div class="stat-value">New HAR datasets</div>
-              <div class="muted">
-                High accuracy in daily activity recognition using accelerometers and gyroscopes.
-              </div>
-            </div>
-            <div class="stat-box">
-              <div class="stat-title">Office / depth-based</div>
-              <div class="stat-value">3D office activities</div>
-              <div class="muted">
-                Multi-Kinect setups for workplace postures, but often limited access or coverage.
-              </div>
-            </div>
-          </div>
-        </div>
       </div>
     </section>
 
     <!-- DATASET DESCRIPTION -->
     <section id="dataset">
-      <h2>3. ErgoPosture Dataset Design</h2>
+      <h2>2. Dataset Overview</h2>
       <div class="section-card">
-        <h3>3.1 Task categories & activities</h3>
+        <h3>2.1 Activity taxonomy</h3>
         <p>
-          Participants perform a protocol of office-like activities grouped into
-          four task categories. Each activity is combined with multiple upper-
-          and lower-body postures, resulting in 43 distinct OWAS postural
-          labels.
+          The dataset contains 43 predefined postures (P001–P043) organized through a two-level taxonomy with 7 concrete office activities grouped into 4 broader activity categories. Activities are not strictly exclusive across categories, since some interaction types such as screen viewing or typing appear in more than one workstation context.
         </p>
 
         <table>
           <thead>
             <tr>
-              <th>Task category</th>
+              <th>Category</th>
               <th>Activities</th>
-              <th>Posture coverage (examples)</th>
               <th>Posture IDs</th>
+              <th>Examples of covered postures</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td>Paper task</td>
-              <td>
-                Read printed document/report<br />
-                Take notes by hand
-              </td>
-              <td>
-                Seated upright or with a slouched back, seated with neck
-                stretching, lateral trunk tilt, upright standing with one or both
-                legs supporting weight.
-              </td>
+              <td>Paper-based tasks (C001)</td>
+              <td>Reading documents (A001), handwritten note-taking (A002)</td>
               <td>P001–P009</td>
+              <td>Sitting upright, sitting slouched, neck stretching, standing upright, one leg bent, lateral tilt.</td>
             </tr>
             <tr>
-              <td>Desktop PC task</td>
-              <td>
-                Look at a desktop screen<br />
-                Type on a physical keyboard<br />
-                Use mouse
-              </td>
-              <td>
-                Seated postures while focusing on the screen, typing or using
-                the mouse, with both neutral and non-neutral trunk and neck
-                configurations.
-              </td>
+              <td>Desktop computer work (C002)</td>
+              <td>Screen viewing (A003), typing (A004), mouse use (A005)</td>
               <td>P010–P018</td>
+              <td>Neutral and non-neutral seated postures during screen interaction, typing, and mouse use.</td>
             </tr>
             <tr>
-              <td>Laptop task</td>
-              <td>
-                Look at a laptop screen<br />
-                Type on laptop keyboard<br />
-                Use touchpad
-              </td>
-              <td>
-                Seated postures similar to the desktop condition, plus standing
-                variants with symmetric and asymmetric leg support.
-              </td>
+              <td>Laptop work (C004)</td>
+              <td>Screen viewing (A003), typing (A004), mouse/touchpad use (A005)</td>
               <td>P019–P031</td>
+              <td>Seated and standing variants, including slouched configurations and one-leg support.</td>
             </tr>
             <tr>
-              <td>Auxiliary device task</td>
-              <td>
-                Phone call (voice)<br />
-                Check messages on smartphone
-              </td>
-              <td>
-                Seated and standing configurations, including neutral and
-                slouched trunk positions, neck flexion and arm elevation
-                while handling the phone.
-              </td>
+              <td>Mobile device usage (C003)</td>
+              <td>Phone call (A006), checking messages on a mobile device (A007)</td>
               <td>P032–P043</td>
+              <td>Seated and standing postures with neck stretching, arm elevation, and asymmetric leg support.</td>
             </tr>
           </tbody>
         </table>
 
-        <p class="muted">
-          Each posture combines a specific activity (e.g. typing) with a
-          detailed body configuration, which is later mapped to OWAS categories
-          for back, arms, legs and load.
-        </p>
-
-        <h3>3.2 Recording setup</h3>
+        <h3>2.2 Dataset statistics</h3>
+        <div class="stats-grid">
+          <div class="stat-box">
+            <div class="stat-title">Subjects</div>
+            <div class="stat-value">30 participants</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-title">Posture instances</div>
+            <div class="stat-value">2,564</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-title">Videos</div>
+            <div class="stat-value">7,692</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-title">Total duration</div>
+            <div class="stat-value">32.05 hours</div>
+          </div>
+        </div>
         <p>
-          Data collection is carried out in a controlled office-like environment.
-          During a recording session of approximately 30–50 minutes, each
-          participant follows a predefined sequence of activities and postures.
+          The participant pool includes 22 male and 8 female volunteers aged 18–26 years (mean: 21.8; standard deviation: 2.07).
         </p>
-        <ul>
-          <li>
-            <strong>Cameras:</strong> three RGB cameras – two Logitech MX Brio
-            Ultra HD 4K webcams and one standard RGB webcam.
-          </li>
-          <li>
-            <strong>Views:</strong> one frontal view (0°) and two oblique views
-            (around +45° and −45°) with respect to the participant.
-          </li>
-          <li>
-            <strong>Order:</strong> postures are recorded in a fixed sequence to
-            ensure coverage and facilitate reproducible analysis.
-          </li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- PARTICIPANTS -->
-    <section id="participants">
-      <h2>4. Participants & Demographic Data</h2>
-      <div class="section-card">
-        <h3>4.1 Recruitment & eligibility</h3>
         <p>
-          The dataset is based on volunteer participants recruited through a
-          two-step online process. The inclusion criteria focus on adults
-          capable of performing routine office tasks without current
-          musculoskeletal injuries that would severely limit movement.
-        </p>
-
-        <ul>
-          <li>Target age range: 18–45 years.</li>
-          <li>
-            Exclusion of volunteers reporting active injuries that cause pain
-            or restrict everyday activities.
-          </li>
-          <li>
-            Mix of university-affiliated participants (students, staff, faculty)
-            and external volunteers.
-          </li>
-        </ul>
-
-        <h3>4.2 Registration & demographic forms</h3>
-        <p>
-          Two forms are used during data collection:
-        </p>
-        <ol>
-          <li>
-            <strong>Registration form:</strong> screens potential volunteers and
-            collects basic health and affiliation information to schedule
-            recording sessions.
-          </li>
-          <li>
-            <strong>Demographic questionnaire:</strong> completed by those who
-            actually participate in recordings; gathers more detailed data about
-            gender, role (student/external), prior office experience and
-            frequency of office-like work.
-          </li>
-        </ol>
-
-        <p class="muted">
-          At the time of the current report, 22 individuals had registered and a
-          subset had completed the extended questionnaire, forming a young
-          sample where most participants have emerging or recent exposure to
-          office environments. As more volunteers are recorded, these
-          statistics will be updated.
+          All videos were stored at 1280 × 720 pixels and 30 fps. Each posture was held for 15 seconds.
         </p>
       </div>
     </section>
 
     <!-- ANNOTATION -->
     <section id="annotation">
-      <h2>5. Annotation Protocol & File Naming</h2>
+      <h2>3. File Organization & Naming</h2>
       <div class="section-card">
-        <h3>5.1 OWAS-based posture coding</h3>
+        <h3>3.1 Directory structure and file naming convention</h3>
         <p>
-          Postures in ErgoPosture are labeled according to the OWAS method,
-          which decomposes postural load into four elements: back, arms,
-          legs and handled load. Each element is scored from 1 (neutral /
-          low risk) to 4 (higher risk), and the combination is encoded in
-          the video filename.
-        </p>
-        <p>
-          A generic OWAS code in the filename has the form
-          <code>BiAjLkFm</code>, where the subscripts
-          <code>i, j, k, m ∈ {1, 2, 3, 4}</code> correspond to the categories
-          assigned to each body segment and the load.
+          The dataset is organized to keep each subject and posture instance easy to identify and retrieve. The directory structure is:
         </p>
 
-        <h3>5.2 File naming convention</h3>
-        <p>
-          Each video is stored using a structured name that encodes task
-          category, activity, subject, posture, observed side and camera
-          viewpoint:
-        </p>
-
-        <pre><code>CXXXAXXX-SXXX-BiAjLkFm-REPnCAMr.mp4</code></pre>
+        <pre><code>SXXX/PXXX/CXXXAXXX-SXXX-PXXX-REPXCAMX.avi</code></pre>
 
         <p>where:</p>
         <ul>
-          <li>
-            <code>CXXX</code> – task category:
-            <code>C001</code> (paper-based),
-            <code>C002</code> (desktop PC),
-            <code>C003</code> (auxiliary device),
-            <code>C004</code> (laptop).
-          </li>
-          <li>
-            <code>AXXX</code> – specific activity, e.g. reading a document,
-            writing by hand, looking at a screen, typing, mouse use, phone
-            call or checking messages.
-          </li>
-          <li>
-            <code>SXXX</code> – anonymous subject identifier
-            (e.g. <code>S001</code>, <code>S002</code>).
-          </li>
-          <li>
-            <code>BiAjLkFm</code> – OWAS posture code for back, arms, legs and
-            load.
-          </li>
-          <li>
-            <code>REPn</code> – side of the body annotated
-            (e.g. <code>REP1</code> for left side, <code>REP2</code> for right).
-          </li>
-          <li>
-            <code>CAMr</code> – camera index
-            (e.g. <code>CAM1</code> frontal, <code>CAM2</code> oblique,
-            <code>CAM3</code> lateral).
-          </li>
+          <li><code>SXXX</code> identifies the subject.</li>
+          <li><code>PXXX</code> identifies the posture (P001–P043).</li>
+        </ul>
+        <p>
+          Each video filename encodes the semantic identity of the sample and its multiview acquisition source:
+        </p>
+
+        <pre><code>CXXXAXXX-SXXX-PXXX-REPXCAMX.avi</code></pre>
+
+        <ul>
+          <li><code>C001</code>: paper-based tasks</li>
+          <li><code>C002</code>: desktop computer work</li>
+          <li><code>C003</code>: mobile device usage</li>
+          <li><code>C004</code>: laptop work</li>
+          <li><code>A001</code>–<code>A007</code>: activity identifiers</li>
+          <li><code>REP1</code> and <code>REP2</code>: the two acquisition repetitions associated with opposite lateral orientations</li>
+          <li><code>CAM1</code>, <code>CAM2</code>, and <code>CAM3</code>: frontal (0°), oblique (45°), and lateral (90°) views</li>
         </ul>
 
-        <p>
-          Example:
-        </p>
-        <pre><code>C001A001-S001-B1A1L1F1-REP1CAM1.mp4</code></pre>
+        <p>Example:</p>
+        <pre><code>C001A001-S001-P001-REP1CAM1.avi</code></pre>
         <p class="muted">
-          This file corresponds to a paper-based task (C001), reading
-          activity (A001), subject S001, an OWAS posture with all four
-          components in category 1, recorded on the left side and captured
-          with the frontal camera.
+          This sample corresponds to subject S001 performing posture P001 from the activity “reading documents” (A001) within the paper-based category (C001), recorded during repetition REP1 from camera CAM1.
+        </p>
+
+        <h3>3.2 Metadata file</h3>
+        <p>
+          In addition to the videos, the dataset includes a CSV annotation file in which each row links the three synchronized views of a posture instance with its activity and ergonomic labels.
+        </p>
+        <table>
+          <thead>
+            <tr>
+              <th>Field</th>
+              <th>Description</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>subject_id</td><td>Anonymous subject identifier.</td></tr>
+            <tr><td>posture_id</td><td>Posture ID (P001–P043).</td></tr>
+            <tr><td>video_cam1 / video_cam2 / video_cam3</td><td>File names for the three synchronized camera views.</td></tr>
+            <tr><td>category_activity_id</td><td>Activity category identifier (C001–C004).</td></tr>
+            <tr><td>activity</td><td>Activity identifier (A001–A007).</td></tr>
+            <tr><td>owas_back, owas_arms, owas_legs, owas_force</td><td>OWAS component labels.</td></tr>
+            <tr><td>owas_risk</td><td>Derived OWAS ergonomic risk level.</td></tr>
+          </tbody>
+        </table>
+        <p>
+          This structure facilitates reproducible experiments in multiview activity recognition, posture analysis, and ergonomic risk assessment.
         </p>
       </div>
     </section>
 
     <!-- DOWNLOADS -->
-    <section id="downloads">
-      <h2>6. Downloads & Resources</h2>
-      <div class="section-card two-cols">
-        <div>
-          <h3>6.1 Dataset access</h3>
-          <p>
-            The dataset and accompanying scripts will be made available for
-            research purposes. Please check the links below for the latest
-            version:
-          </p>
-          <ul>
-            <li>
-              <strong>Dataset (videos &amp; labels):</strong>
-              <a href="#TODO-dataset-link">[Add download or repository link]</a>
-            </li>
-            <li>
-              <strong>Code &amp; examples:</strong>
-              <a href="#TODO-code-link">[Add GitHub / code link]</a>
-            </li>
-            <li>
-              <strong>Demographic template:</strong>
-              <a href="#TODO-forms-link">[Add questionnaire template]</a>
-            </li>
-          </ul>
-          <p class="muted">
-            If you use ErgoPosture in academic work, please follow the citation
-            instructions below and consider sharing improvements or trained
-            models with the community.
-          </p>
+    <section id="access">
+      <h2>4. Access & Resources</h2>
+      <div class="section-card">
+        <p>Researchers interested in using the dataset must complete the access request process:</p>
+        <ol>
+          <li>Submit a dataset request form or contact the authors via email.</li>
+          <li>Provide institutional affiliation and a brief description of the intended use.</li>
+          <li>Agree to <a href="#terms">the terms and conditions</a> and, if applicable, sign a data usage agreement.</li>
+        </ol>
+        <p>
+          Access will be granted upon approval, and authorized users will receive instructions to download the dataset.
+        </p>
+      </div>
+    </section>
+
+    <!-- DOWNLOADS -->
+    <section id="samples">
+      <h2>5. Sample Data</h2>
+      <div class="section-card">
+        <p>
+          Below are sample frames from the dataset illustrating the multiview recording setup and the diversity of office postures captured.
+        </p>
+        <div class="two-cols">
+          <div>
+            <h3>Sample 1: Reading documents (P002)</h3>
+            <img src="img/P002_cam1.png" alt="Sample 1 CAM1" style="width:100%; border-radius:0.9rem; margin-bottom:0.6rem;" />
+            <img src="img/P002_cam2.png" alt="Sample 1 CAM2" style="width:100%; border-radius:0.9rem; margin-bottom:0.6rem;" />
+            <img src="img/P002_cam3.png" alt="Sample 1 CAM3" style="width:100%; border-radius:0.9rem;" />
+          </div>
+          <div>
+            <h3>Sample 2: Screen viewing (P020)</h3>
+            <img src="img/P020_cam1.png" alt="Sample 2 CAM1" style="width:100%; border-radius:0.9rem; margin-bottom:0.6rem;" />
+            <img src="img/P020_cam2.png" alt="Sample 2 CAM2" style="width:100%; border-radius:0.9rem; margin-bottom:0.6rem;" />
+            <img src="img/P020_cam3.png" alt="Sample 2 CAM3" style="width:100%; border-radius:0.9rem;" />
+          </div>
         </div>
-        <div>
-          <h3>6.2 Suggested splits</h3>
-          <p>
-            A recommended protocol is to partition the dataset by subjects into
-            training, validation and test sets. This helps to assess the
-            generalization of models to unseen individuals:
-          </p>
-          <ul>
-            <li>Train: ~70% of the subjects.</li>
-            <li>Validation: ~10–15% of the subjects.</li>
-            <li>Test: remaining subjects.</li>
-          </ul>
-          <p class="muted">
-            Exact splits and file lists can be provided as CSV metadata files
-            alongside the dataset.
-          </p>
-        </div>
+      </div>
+    </section>
+
+    <!-- TERMS & CONDITIONS -->
+    <section id="terms">
+      <h2>6. Terms & Conditions of Use</h2>
+      <div class="section-card">
+        <p>
+          The ErgoPosture dataset is provided for academic and research purposes only. By accessing the dataset, users agree to the following:
+        </p>
+        <ul>
+          <li>The dataset may not be used for commercial purposes without prior authorization.</li>
+          <li>Redistribution, sharing, or creation of derivative datasets is not allowed.</li>
+          <li>Dataset samples (videos or frames) may only be used in academic publications or presentations.</li>
+          <li>Proper citation of the dataset is required in any related work.</li>
+          <li>Users must not attempt to identify participants or misuse the data.</li>
+          <li>The dataset is provided “as is,” and the authors are not liable for any misuse or damages.</li>
+        </ul>
+        <p>Access is granted upon request and approval by the authors.</p>
       </div>
     </section>
 
@@ -874,29 +719,26 @@
       <h2>7. Citation</h2>
       <div class="section-card">
         <p>
-          If you use ErgoPosture in your research, please cite the following
-          paper:
+          Until the paper is formally published, please cite ErgoPosture as an online dataset resource using the project website.
         </p>
         <p>
-          <strong>ErgoPosture: Video dataset for activity detection and posture
-          analysis using computer vision in office environments</strong>,
-          Angela Mayhua-Quispe, Universidad de Lima.
+          <strong>ErgoPosture: A Multiview Video Dataset for Office Activity Recognition and Ergonomic Risk Assessment</strong><br />
+          Angela Mayhua-Quispe, Universidad de Lima, 2026.<br />
+          Available online at: <a href="https://ergoposture-project.github.io/">ergoposture-project.github.io</a>
         </p>
 
-        <h3>BibTeX (template)</h3>
-        <pre><code>@article{mayhuaquiso_ergoPosture,
-  title   = {ErgoPosture: Video dataset for activity detection and posture analysis
-             using computer vision in office environments},
-  author  = {Mayhua-Quispe, Angela},
-  journal = {Preprint},
-  year    = {2025},        % TODO: update year / venue once published
-  note    = {Universidad de Lima, Lima, Peru}
+        <h3>BibTeX (temporary online resource)</h3>
+        <pre><code>@misc{MayhuaQuispe2026,
+  author       = {Mayhua-Quispe, Angela},
+  title        = {ErgoPosture: A Multiview Video Dataset for Office Activity Recognition and Ergonomic Risk Assessment},
+  year         = {2026},
+  howpublished = {Online resource},
+  note         = {Universidad de Lima. Available at: https://ergoposture-project.github.io/}
 }</code></pre>
 
-        <p class="muted">
-          Replace the fields above with the final bibliographic details once
-          the article is accepted and published.
-        </p>
+        <!--<p class="muted">
+          This citation can be updated after journal publication with the final bibliographic information and DOI.
+        </p>-->
       </div>
     </section>
 
@@ -905,12 +747,11 @@
       <h2>8. Contact</h2>
       <div class="section-card">
         <p>
-          For questions about the dataset, collaboration proposals or feedback,
-          please contact the corresponding author:
+          For questions about the dataset, collaboration proposals or feedback, please contact the corresponding author:
         </p>
         <ul>
           <li><strong>Angela Mayhua-Quispe</strong></li>
-          <li>Systems Engineering program, Universidad de Lima</li>
+          <li>Universidad de Lima</li>
           <li>Email: <a href="mailto:amayhua@ulima.edu.pe">amayhua@ulima.edu.pe</a></li>
         </ul>
       </div>
@@ -919,8 +760,7 @@
 
   <footer>
     <div>
-      ErgoPosture Dataset – Office Activity &amp; Posture Analysis.
-      Designed for research on ergonomics and computer vision.
+      ErgoPosture Dataset – Office Activity &amp; Ergonomic Posture Analysis.
     </div>
   </footer>
 </body>
